@@ -1,0 +1,423 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: black;
+    color: white;
+    overflow-x: hidden;
+}
+section {
+    min-height: 100vh;
+    padding: 100px 50px 20px; /* arriba 100px, derecha/izquierda 40px, abajo 20px */
+    
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+#bubbles {
+    z-index: -2;
+    background: black;
+}
+
+/* Encabezado */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 50, 0.8);
+    padding: 19px 20px;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+}
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 39px;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ffffff;
+    background: #1e84c9;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    background: #a7d3d3;
+    color: #000000;
+    transform: scale(1.2);
+}
+
+/* Separar los navs izquierdo y derecho */
+
+.nav-right {
+    position: relative;
+    left: -100px; /* mueve los subtemas hacia el centro */
+}
+.nav-left {
+    position: relative;
+    left: 100px; /* mueve los subtemas hacia el centro */
+}
+
+
+
+nav a:hover {
+    background: cyan;
+    color: black;
+    transform: scale(1.1);
+}
+
+section {
+    min-height: 100vh;
+    padding: 100px 20px 20px;
+    text-align: center;
+}
+
+/* Presentación */
+#presentation {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    flex-direction: column;
+    opacity: 1;
+    transition: opacity 2s ease;
+}
+
+#presentation.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#typewriter {
+    font-size: 50px;
+     font-family: 'Mozilla Headline', sans-serif; /* aquí aplicas la nueva fuente */
+    color: rgba(255, 255, 255, 0.911);
+    border-right: 3px solid rgb(255, 255, 255);
+    white-space: nowrap;
+    overflow: hidden;
+}
+.fade-out {
+    opacity: 0;
+    transition: opacity 4.5s ease; /* 2s = velocidad del desvanecido */
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.header-title h1 {
+    font-size: 28px;
+    color: #00ffff;
+    text-shadow: 2px 2px 5px #005577;
+    margin: 0;
+}
+
+.sticker {
+    width: 50px;
+    height: 50px;
+}
+
+/* Centro: título + sticker */
+.header-center {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.header-center h1 {
+   font-size: 32px; /* antes 36px */
+    color: #00ffff;
+    text-shadow: 3px 3px 6px #005577;
+    margin: 0;
+}
+/* Estilo para los párrafos */
+section p {
+    font-size: 20px;       /* aumenta el tamaño del texto */
+    line-height: 1.8;      /* separa las líneas para que no estén tan pegadas */
+    text-align: justify;    /* justifica el texto */
+    margin-bottom: 20px;    /* espacio extra debajo de cada párrafo */
+}
+
+section em
+{
+     font-size: 25px;
+}
+section h2 {
+    font-size: 36px;
+    color: #30cfff;
+    text-shadow: 2px 2px 5px #005577;
+    transition: transform 0.3s ease, color 0.3s ease;
+    cursor: pointer;
+}
+
+section h2:hover {
+    transform: translateY(-10px) rotate(-2deg) scale(1.05);
+    color: #ffffff;
+}
+.desc {
+    position: absolute;
+    bottom: -100%; /* empieza fuera de la imagen */
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 50, 0.8);
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    transition: bottom 0.4s ease, opacity 0.4s ease;
+    opacity: 0;
+}
+
+.image-card:hover .desc {
+    bottom: 0; /* sube desde abajo */
+    opacity: 1;
+}
+
+.image-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.image-card:hover img {
+    transform: scale(1.05);
+    filter: brightness(0.8); /* oscurece ligeramente al hacer hover */
+}
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columnas */
+    gap: 10px; /* separación entre imágenes */
+    margin-top: 20px;
+}
+
+.image-card {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.image-card img {
+    width: 100%;
+    height: 250px; /* altura fija, ajustable */
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.image-card:hover img {
+    transform: scale(1.05);
+    filter: brightness(0.8);
+}
+
+.desc {
+    position: absolute;
+    bottom: -100%;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 50, 0.8);
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    transition: bottom 0.4s ease, opacity 0.4s ease;
+    opacity: 0;
+}
+
+.image-card:hover .desc {
+    bottom: 0;
+    opacity: 1;
+}
+
+/* Responsivo: 1 columna en móvil */
+@media screen and (max-width: 600px) {
+    .image-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.baco-container {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0; /* separa del resto del texto */
+}
+
+.baco {
+    font-size: 48px;
+    font-weight: bold;
+    animation: colorChange 2s infinite alternate;
+    text-transform: uppercase;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+@keyframes colorChange {
+    0% { color: #00ffff; }
+    25% { color: #ff00ff; }
+    50% { color: #ffff00; }
+    75% { color: #ff6600; }
+    100% { color: #00ff00; }
+}
+
+
+
+.expo-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+    box-sizing: border-box; /* asegura que padding no rompa la fila */
+}
+
+.expo-card {
+    background: rgba(7, 44, 122, 0.8);
+    color: rgb(255, 255, 255);
+    width: calc(30% - 20px); /* dos por fila */
+    min-width: 250px;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 3px 3px 10px rgba(196, 209, 119, 0.5);
+    transition: transform 0.6s, background 0.6s;
+    text-align: center;
+    height: 600px; /* altura vertical */
+    display: flex;
+    flex-direction: column;
+   
+    box-sizing: border-box; /* incluye padding en el ancho */
+   
+}
+
+.expo-card h3 {
+    margin-bottom: 20px;
+    font-size: 29px;
+    color: #ffffff;
+}
+
+.expo-card p {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+/* Efecto hover */
+.expo-card:hover {
+    transform: scale(1.05);
+    background: rgba(12, 35, 107, 0.6);
+}
+.area-card {
+    display: flex;
+    background: rgba(0, 0, 0, 0.6); /* fondo negro semi-transparente */
+    color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+    align-items: center; /* centra verticalmente el contenido */
+    gap: 20px;
+}
+
+.area-text {
+    flex: 2; /* ocupa más espacio */
+}
+
+.area-text h2 {
+    margin: 0;
+    text-align: left;
+    font-size: 24px;
+}
+
+.area-text p {
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+.area-image {
+    flex: 1; /* ocupa menos espacio */
+}
+
+.area-image img {
+    width: 100%; /* se ajusta al contenedor */
+    height: 200px; /* altura uniforme */
+    object-fit: cover; /* mantiene proporción y recorta si es necesario */
+    border-radius: 10px;
+}
+.area-card.reverse {
+    flex-direction: row-reverse; /* invierte la posición de imagen y texto */
+}
+
+
+.carrera-universitaria {
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.carrera-universitaria img {
+    width: 100%;       /* Ocupa todo el ancho de la pantalla */
+    height: auto;      /* Mantiene proporciones originales */
+    max-height: 500px; /* Cambia este valor para ajustar el alto */
+    object-fit: cover; /* Recorta si es necesario para llenar */
+}
+
+.carrera-universitaria .descripcion {
+    font-size: 28px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.6); /* Fondo semi-transparente */
+    padding: 10px;
+    margin: 0;
+}
+
+.area-especifica {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.1); /* Transparente */
+    padding: 10px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+.area-especifica .texto {
+    flex: 1;
+    padding-right: 20px;
+}
+
+.area-especifica .texto h3 {
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+.area-especifica .texto p {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.area-especifica .imagen img {
+    width: 350px; /* Tamaño fijo */
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+}
